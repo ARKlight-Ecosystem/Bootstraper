@@ -17,6 +17,15 @@ on:
       - 'installer/CMakeLists.txt'
       - 'installer/packaging/**'
       - 'installer/linux/**'
+  workflow_dispatch:
+    paths:
+      - 'installer/gui/**'
+      - 'installer/CMakeLists.txt'
+      - 'installer/packaging/**'
+      - 'installer/linux/**'
+      - '.github/workflows/installer-build.yml'
+    tags:
+      - 'installer-v*'
 
 permissions:
   contents: write  # softprops/action-gh-release needs this to create/attach to the release
