@@ -1,4 +1,44 @@
+<table width="100%">
+<tr>
+<td width="180" valign="middle" align="center">
+
+<img src="https://raw.githubusercontent.com/ARKlight-Ecosystem/ARKlight/main/ARKlight-logo.png" alt="ARKlight">
+
+</td>
+<td valign="middle">
+<div align="center">
+
 # ARKlight Installer
+
+**The desktop installer for [ARKlight](https://github.com/ARKlight-Ecosystem/ARKlight) — a Python-first compiler for building static websites.**
+
+Part of the **ARKlight Ecosystem**
+
+[![ARKlight](https://img.shields.io/badge/ARKlight-compiler-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/ARKlight-Ecosystem/ARKlight)
+[![PyPI](https://img.shields.io/pypi/v/arklight?style=flat-square&logo=pypi&logoColor=white)](https://pypi.org/project/arklight/)
+[![Python](https://img.shields.io/badge/python-%3E%3D3.10-3776AB?style=flat-square&logo=python&logoColor=white)](https://pypi.org/project/arklight/)
+[![Website](https://img.shields.io/website?url=https%3A%2F%2Farklight.arklight-compiler.workers.dev%2F&style=flat-square&label=website)](https://arklight.arklight-compiler.workers.dev/)
+[![Org](https://img.shields.io/badge/org-ARKlight--Ecosystem-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/ARKlight-Ecosystem)
+
+</div>
+</td>
+</tr>
+</table>
+
+This repository is **not a separate project**. It is the installer component of
+[ARKlight](https://github.com/ARKlight-Ecosystem/ARKlight) — split out into its own
+repository because it is distribution infrastructure, not compiler or runtime code.
+If you're looking for the ARKlight compiler itself (the thing this installer installs),
+go to the [main ARKlight repository](https://github.com/ARKlight-Ecosystem/ARKlight).
+
+> [!WARNING]
+> A heads-up from the maintainer: ARKlight is a tool I've been working on for a while, for personal reasons.
+>
+> It's clearly not ready for anything involving ⚠️ Production/client-work until the compiler reaches a stable stage.
+>
+> It's only **recommended** for informal, personal, hobby projects right now. If there's an audience waiting for it, showing support (stars, forks, and such) motivates me to keep going.
+
+---
 
 ## Overview
 
@@ -436,5 +476,4 @@ ARKlight development
  current stable ARKlight
 ```
 
-The installer is infrastructure around ARKlight, not another version of
-ARKlight itself.
+The installer is infrastructure around ARKlight, not another version of ARKlight itself.
