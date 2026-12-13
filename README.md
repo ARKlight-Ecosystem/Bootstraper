@@ -53,7 +53,7 @@ go to the [main ARKlight repository](https://github.com/ARKlight-Ecosystem/ARKli
   </tr>
   <tr>
     <td colspan="2">
-      <img src="assets/GitHub-Page.png" alt="GitHub page" width="100%">
+      <img src="assets/Github-Page.png" alt="GitHub page" width="100%">
     </td>
   </tr>
   <tr>
