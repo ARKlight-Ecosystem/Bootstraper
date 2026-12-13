@@ -10,7 +10,7 @@
 
 # ARKlight Installer
 
-**The desktop installer for [ARKlight](https://github.com/ARKlight-Ecosystem/ARKlight) — a Python-first compiler for building static websites.**
+**The desktop installer/Bootstrapper for [ARKlight](https://github.com/ARKlight-Ecosystem/ARKlight) — a Python-first compiler for building static websites.**
 
 Part of the **ARKlight Ecosystem**
 
@@ -30,6 +30,38 @@ This repository is **not a separate project**. It is the installer component of
 repository because it is distribution infrastructure, not compiler or runtime code.
 If you're looking for the ARKlight compiler itself (the thing this installer installs),
 go to the [main ARKlight repository](https://github.com/ARKlight-Ecosystem/ARKlight).
+
+<details>
+<summary><b>Screenshots</b></summary>
+
+<table>
+  <tr>
+    <td colspan="2">
+      <img src="assets/Home.png" alt="Home page" width="100%">
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><sub>Home</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="assets/Installing.png" alt="Installing page"></td>
+    <td width="50%"><img src="assets/Manage.png" alt="Manage page"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Installing</sub></td>
+    <td align="center"><sub>Manage</sub></td>
+  </tr>
+  <tr>
+    <td colspan="2">
+      <img src="assets/GitHub-Page.png" alt="GitHub page" width="100%">
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><sub>Ecosystem</sub></td>
+  </tr>
+</table>
+
+</details>
 
 > [!WARNING]
 > A heads-up from the maintainer: ARKlight is a tool I've been working on for a while, for personal reasons.
@@ -477,3 +509,11 @@ ARKlight development
 ```
 
 The installer is infrastructure around ARKlight, not another version of ARKlight itself.
+
+## License
+
+<a href="https://www.gnu.org/licenses/gpl-3.0"><img src="https://www.gnu.org/graphics/gplv3-127x51.png" alt="GNU GPLv3 Image"></a>
+
+ARKlight Installer/Bootstrapper is  licensed under the
+[GNU General Public License v3.0](https://github.com/ARKlight-Ecosystem/ARKlight/blob/main/LICENSE)
+or later.
