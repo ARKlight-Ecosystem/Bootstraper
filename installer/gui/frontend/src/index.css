@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Aero-glass look, rendered inside the native window frame. */
+@layer base {
+  html, body, #root { height: 100%; }
+  body { @apply font-sans text-[13px] text-steel-900 antialiased overflow-hidden select-none; background: #0c0d12; }
+  code, .mono { @apply font-mono text-[12px] select-text; }
+  :focus-visible { outline: 2px solid theme('colors.crimson.400'); outline-offset: 2px; }
+}
+
+@layer components {
+  /* the "desktop" behind the glass */
+  .aero-desk {
+    background:
+      radial-gradient(65% 60% at 90% -8%, rgba(235, 52, 66, 0.85), transparent 64%),
+      radial-gradient(60% 65% at -6% 108%, rgba(175, 188, 218, 0.6), transparent 62%),
+      linear-gradient(160deg, #2e3142 0%, #12131b 55%, #2b1017 100%);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+  }
+  /* the diagonal reflection streak every Aero window has */
+  .aero-desk::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(115deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.2) 30%, transparent 30.2%);
+    clip-path: polygon(0 0, 100% 0, 100% 40%, 0 100%);
+  }
+  .glass {
+    background: linear-gradient(180deg, rgba(255,255,255,0.30) 0%, rgba(255,255,255,0.10) 48%, rgba(255,255,255,0.03) 50%, rgba(255,255,255,0.14) 100%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.55), inset 0 0 0 1px rgba(255,255,255,0.18), 0 1px 0 rgba(0,0,0,0.5);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+  /* the opaque inner pane, framed like Explorer's content area */
+  .pane {
+    background: linear-gradient(#ffffff, #f7f8fb);
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.65), 0 0 0 2px rgba(255,255,255,0.32), 0 6px 18px rgba(0,0,0,0.45);
+  }
+  .nav-orb {
+    @apply grid h-8 w-8 place-items-center rounded-full text-white transition disabled:opacity-35;
+    background: radial-gradient(circle at 50% 0%, rgba(255,255,255,0.55), rgba(255,255,255,0.08) 55%), linear-gradient(#4a4e5e, #14151c);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.4), 0 1px 3px rgba(0,0,0,0.7);
+  }
+  .nav-orb:not(:disabled):hover { background: radial-gradient(circle at 50% 0%, rgba(255,255,255,0.7), rgba(255,255,255,0.1) 55%), linear-gradient(#e5535d, #7a0b14); }
+  .address {
+    @apply flex h-7 min-w-0 flex-1 items-center gap-1 rounded-[3px] bg-white px-2 text-steel-900;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.35), 0 0 0 1px rgba(0,0,0,0.6), 0 1px 0 rgba(255,255,255,0.35);
+  }
+  .crumb { @apply rounded px-1.5 py-0.5 hover:bg-steel-100; }
+
+  /* classic glossy buttons */
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-[3px] border border-steel-500 px-4 py-1.5 font-medium text-steel-900 transition active:translate-y-px disabled:opacity-50;
+    background: linear-gradient(#fafafa 0%, #ececf0 48%, #dcdee5 50%, #cdd0d9 100%);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.85);
+  }
+  .btn:not(:disabled):hover { border-color: theme('colors.crimson.500'); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.85), 0 0 6px rgba(212,32,44,0.55); }
+  .btn-primary {
+    @apply border-crimson-700 text-white;
+    background: linear-gradient(#f0646d 0%, #d4202c 48%, #b3121d 50%, #cf2a35 100%);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.35);
+    text-shadow: 0 -1px 0 rgba(0,0,0,0.35);
+  }
+  .btn-danger { @apply text-crimson-600; }
+
+  /* Win7 "command link": big arrow, title, description */
+  .cmdlink {
+    @apply grid w-full grid-cols-[28px_1fr] items-start gap-3 rounded-[3px] border border-transparent px-3 py-2.5 text-left transition;
+  }
+  .cmdlink:hover, .cmdlink:focus-visible { border-color: rgba(212,32,44,0.45); background: linear-gradient(rgba(212,32,44,0.07), rgba(212,32,44,0.13)); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.8); }
+  .cmdlink .arrow { @apply grid h-6 w-6 place-items-center rounded-full text-white; background: linear-gradient(#f0646d, #b3121d); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.4); }
+
+  /* Win10 settings tile */
+  .tile { @apply flex flex-col items-center gap-1 rounded-[3px] border border-transparent px-3 pb-4 pt-5 text-center transition; }
+  .tile:hover, .tile:focus-visible { border-color: rgba(212,32,44,0.4); background: linear-gradient(rgba(212,32,44,0.05), rgba(212,32,44,0.12)); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.9); }
+
+  /* Aero progress bar, glossy and animated */
+  .aero-progress { @apply relative h-[18px] overflow-hidden rounded-[3px] border border-steel-500; background: linear-gradient(#dcdee5, #f4f5f8); box-shadow: inset 0 1px 3px rgba(0,0,0,0.3); }
+  .aero-progress > i { @apply absolute inset-y-0 left-0 block w-full; background: linear-gradient(180deg, #f0646d 0%, #d4202c 48%, #a50f19 50%, #cf2a35 100%); }
+  .aero-progress.busy > i { width: 34%; animation: marquee 1.5s cubic-bezier(.4,0,.2,1) infinite; }
+  .aero-progress.busy > i::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.55), transparent); animation: shine 1.5s linear infinite; }
+  .aero-progress.error > i { background: linear-gradient(#9096a5, #6b7182 48%, #3a3e4c 50%, #565b6b); }
+
+  .view { animation: enter 220ms cubic-bezier(.2,.7,.2,1) both; }
+}
+
+@keyframes marquee { from { transform: translateX(-105%); } to { transform: translateX(300%); } }
+@keyframes shine { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+@keyframes enter { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; } }
