@@ -8,6 +8,7 @@ __pycache__/
 build/
 dist/
 installer/gui/build/
+installer/gui/node_modules/
 
 aarch64/
 x86_64/

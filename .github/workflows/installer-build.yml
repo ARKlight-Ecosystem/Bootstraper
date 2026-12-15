@@ -2,7 +2,7 @@ name: Installer build
 
 on:
   push:
-    branches: [installer]
+    branches: ['main']
     paths:
       - 'installer/gui/**'
       - 'installer/CMakeLists.txt'
