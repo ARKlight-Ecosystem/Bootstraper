@@ -2,7 +2,7 @@ import { useEffect, useState } from 'preact/hooks';
 import { ArrowLeft, ArrowRight, ChevronRight } from 'lucide-preact';
 import logo from './assets/logo-96.png';
 import { ITEMS } from './lib/items';
-import { showWindow } from './lib/shell';
+import { showWindow, setWindowTitle } from './lib/shell';
 import { Home } from './pages/Home';
 import { InstallPage } from './pages/Install';
 import { WebPage } from './pages/Web';
@@ -27,6 +27,7 @@ export function App() {
   // pre-rewrite vanilla-JS version called Neutralino.window.show()
   // synchronously right after the first render for the same reason.
   useEffect(() => { showWindow(); }, []);
+  useEffect(() => { setWindowTitle(item?.title); }, [item]);
 
   return (
     <div class="aero-desk relative flex h-full flex-col gap-2.5 overflow-hidden p-3 pt-2.5">

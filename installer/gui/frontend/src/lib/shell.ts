@@ -29,6 +29,14 @@ export function showWindow() {
   if (inShell) Neutralino.window.show();
 }
 
+// Keep the native titlebar in sync with where the person actually is, e.g.
+// "ARKlight Installer — Data visualization", instead of a static title.
+export function setWindowTitle(section?: string) {
+  const title = section ? `ARKlight Installer — ${section}` : 'ARKlight Installer';
+  if (inShell) Neutralino.window.setTitle(title).catch(() => {});
+  else document.title = title;
+}
+
 export function openExternal(url: string) {
   if (inShell) Neutralino.os.open(url).catch(() => {});
   else window.open(url, '_blank', 'noopener');

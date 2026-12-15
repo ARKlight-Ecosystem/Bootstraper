@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'preact/hooks';
 import { ExternalLink, Star, GitFork } from 'lucide-preact';
 import { GithubMark } from '../components/GithubMark';
-import { Page, Note } from '../components/Page';
+import { Page } from '../components/Page';
+import { OfflineState } from '../components/OfflineState';
 import { openExternal } from '../lib/shell';
 import type { Source } from '../lib/items';
 
@@ -13,9 +14,12 @@ type Gh = Extract<Source, { kind: 'github' }>;
 export function GithubPage({ title, src }: { title: string; src: Gh }) {
   const [data, setData] = useState<{ head: any; repos: any[] } | null>(null);
   const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     let live = true;
+    setData(null);
+    setFailed(false);
     const api = 'https://api.github.com';
     const get = (p: string) => fetch(api + p, { headers: { Accept: 'application/vnd.github+json' } }).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); });
     const load = async () => {
@@ -26,7 +30,7 @@ export function GithubPage({ title, src }: { title: string; src: Gh }) {
     };
     load().then((d) => live && setData(d), () => live && setFailed(true));
     return () => { live = false; };
-  }, []);
+  }, [src, attempt]);
 
   const open = (
     <button class="btn btn-primary" onClick={() => openExternal(src.url)}><GithubMark size={15} /> Open on GitHub <ExternalLink size={13} /></button>
@@ -35,8 +39,9 @@ export function GithubPage({ title, src }: { title: string; src: Gh }) {
   if (failed) {
     return (
       <Page title={title}>
-        <Note tone="bad" title="Couldn't load this from GitHub">Check your connection, or open it in your browser instead.</Note>
-        <div class="mt-5">{open}</div>
+        <OfflineState title="Couldn't load this from GitHub" onRetry={() => setAttempt((n) => n + 1)} onOpenExternal={() => openExternal(src.url)}>
+          You may be offline, or GitHub's API is rate-limiting this request.
+        </OfflineState>
       </Page>
     );
   }
