@@ -60,9 +60,9 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Linux" OR UNIX AND NOT APPLE)
     DESTINATION "share/arklight-installer")
   # The Python backend (installer/gui/backend/) is a sibling of resources/,
   # not part of it, so `neu build` never bundles it into resources.neu.
-  # main.js shells out to it directly (see runBackend() in
-  # gui/resources/js/main.js), so it has to land next to the binary or
-  # every install is a "Couldn't check install state" crash.
+  # The frontend shells out to it directly via NL_PATH/backend/main.py (see
+  # gui/frontend/src/lib/backend.ts), so it has to land next to the binary
+  # or every install is a "Couldn't check install state" crash.
   install(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/gui/backend/"
     DESTINATION "share/arklight-installer/backend")
   install(PROGRAMS "${CMAKE_CURRENT_BINARY_DIR}/arklight-installer"
@@ -141,10 +141,10 @@ elseif(CMAKE_SYSTEM_NAME STREQUAL "Windows" OR WIN32)
     DESTINATION ".")
   # See the matching Linux install(DIRECTORY ...) above: the Python backend
   # is a sibling of resources/, not bundled into resources.neu by `neu
-  # build`, and main.js shells out to it directly via NL_PATH/backend/
-  # main.py. Without this it lands next to nothing on Windows and every
-  # install is "Couldn't check install state" / "can't open file ...
-  # backend\main.py".
+  # build`, and the frontend shells out to it directly via NL_PATH/backend/
+  # main.py (see gui/frontend/src/lib/backend.ts). Without this it lands
+  # next to nothing on Windows and every install is "Couldn't check install
+  # state" / "can't open file ... backend\main.py".
   install(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/gui/backend/"
     DESTINATION "backend")
   set(CPACK_GENERATOR "WIX")
@@ -174,8 +174,9 @@ elseif(CMAKE_SYSTEM_NAME STREQUAL "Darwin" OR APPLE)
     DESTINATION ".")
   # See the matching Linux/Windows install(DIRECTORY ...) blocks: the
   # Python backend is a sibling of resources/, not bundled into
-  # resources.neu by `neu build`, and main.js shells out to it directly
-  # via NL_PATH/backend/main.py. Without this, first launch fails with
+  # resources.neu by `neu build`, and the frontend shells out to it
+  # directly via NL_PATH/backend/main.py (see
+  # gui/frontend/src/lib/backend.ts). Without this, first launch fails with
   # "can't open file .../backend/main.py".
   install(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/gui/backend/"
     DESTINATION "backend")
