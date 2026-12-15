@@ -1,0 +1,16 @@
+e8e94d5d6ffc46ef11b0f621aa7ec5a4  usr/bin/arklight-installer
+e73d9c710fb2b6ac60de441a6f99742f  usr/bin/arklight-open
+19b50379c41edf3b96efdab770b6fbf6  usr/share/applications/arklight-bundle.desktop
+8c046dbf98012925e85445bcbb0fd78b  usr/share/applications/arklight-installer.desktop
+a495efadbb2301913a1c8230660804ff  usr/share/arklight-installer/backend/arklight_installer/__init__.py
+6832f709304849488bce42345a0ba9ac  usr/share/arklight-installer/backend/arklight_installer/__main__.py
+dc1fcdcd0ac199bcfa8499f823a5a5df  usr/share/arklight-installer/backend/arklight_installer/cli.py
+6c4bd9d69539c36888329b74af98d69c  usr/share/arklight-installer/backend/arklight_installer/detect.py
+2e34f9af51c3bb4a54f2ffdd2253017e  usr/share/arklight-installer/backend/arklight_installer/install.py
+4a5fa51c4cab9c63218501ec5e57550b  usr/share/arklight-installer/backend/arklight_installer/launcher.py
+16ff97cde45e8fa10271d90738736a90  usr/share/arklight-installer/backend/arklight_installer/maintenance.py
+22f58600c60893e288ac6b0a40a93625  usr/share/arklight-installer/backend/main.py
+3129b19f21e1dd62f685a6957ed6fee3  usr/share/arklight-installer/gui-linux_x64
+599e709e44bf9b7396af1d5401fc3bf0  usr/share/arklight-installer/resources.neu
+feb99fbf3c375fb1aca9f81a70fbc2b5  usr/share/icons/hicolor/256x256/apps/arklight-installer.png
+c29cde661f354feb2b150a35894b0796  usr/share/mime/packages/arklight-bundle-mime.xml
