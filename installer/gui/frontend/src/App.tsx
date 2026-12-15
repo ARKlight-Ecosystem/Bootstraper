@@ -18,7 +18,15 @@ export function App() {
     setNav((n) => (n.stack[n.i] === to ? n : { stack: [...n.stack.slice(0, n.i + 1), to], i: n.i + 1 }));
   const step = (d: number) => setNav((n) => ({ ...n, i: n.i + d }));
 
-  useEffect(() => { requestAnimationFrame(() => requestAnimationFrame(showWindow)); }, []);
+  // Window starts hidden (neutralino.config.json "hidden": true) to avoid a
+  // white flash during Neutralino's startup; show it now that the first
+  // screen has been committed. Don't gate this on requestAnimationFrame: a
+  // hidden/unmapped WebKitGTK window never gets driven by the compositor, so
+  // rAF callbacks never fire there and show() would deadlock waiting on a
+  // paint that can't happen until the window is already visible. The
+  // pre-rewrite vanilla-JS version called Neutralino.window.show()
+  // synchronously right after the first render for the same reason.
+  useEffect(() => { showWindow(); }, []);
 
   return (
     <div class="aero-desk relative flex h-full flex-col gap-2.5 overflow-hidden p-3 pt-2.5">

@@ -1,5 +1,6 @@
 *patch
 *.bundle
+*.txt
 
 # Installer build artifacts
 __pycache__/
